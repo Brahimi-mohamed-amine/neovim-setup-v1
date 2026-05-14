@@ -1,0 +1,50 @@
+return {
+  {
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      -- 1. Install parsers programmatically
+      require("nvim-treesitter").install({
+        "lua", "javascript", "html", "css", "php", "blade", "markdown"
+      })
+
+      -- 2. Setup custom Blade parser using User TSUpdate autocmd
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "TSUpdate",
+        callback = function()
+          require("nvim-treesitter.parsers").blade = {
+            install_info = {
+              url = "https://github.com/EmranMR/tree-sitter-blade",
+              -- files = { "src/parser.c" },
+              -- branch = "main",
+            },
+          }
+        end,
+      })
+
+      -- Register the parser for the 'blade' filetype
+      -- vim.treesitter.language.register("blade", { "blade" })
+
+      -- 3. Enable Highlighting, Folds, and Indentation natively
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("TreesitterFeatures", { clear = true }),
+        pattern = "*", -- Applies to all filetypes
+        callback = function()
+          -- Safely attempt to start treesitter highlighting
+          pcall(vim.treesitter.start)
+
+          -- Enable treesitter-based folding
+          -- vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          -- vim.wo[0][0].foldmethod = "expr"
+
+          -- Enable treesitter-based indentation
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+
+      -- Keep your InspectTree keymap
+      vim.keymap.set("n", "<Leader>t", ":InspectTree<CR>", {})
+    end,
+  },
+}
