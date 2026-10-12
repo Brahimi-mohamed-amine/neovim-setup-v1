@@ -18,6 +18,7 @@ return {
           "phpactor",
           "intelephense",
           "cssls",
+          "pyright",
           "html",
           "ts_ls",
           exclude = { "alex", "efm", "stimulus_ls" },

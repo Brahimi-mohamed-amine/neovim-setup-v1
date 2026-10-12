@@ -2,10 +2,9 @@ return {
   "saghen/blink.cmp",
   event = { "InsertEnter", "CmdwinEnter" },
   dependencies = {
+    'saghen/blink.lib',
     "rafamadriz/friendly-snippets",
     "folke/lazydev.nvim",
-    "zbirenbaum/copilot.lua",
-    "fang2hou/blink-copilot",
   },
 
   version = "*",
@@ -31,7 +30,7 @@ return {
     },
 
     sources = {
-      default = { "lsp", "buffer", "lazydev", "path", "snippets", "laravel" },
+      default = { "lsp", "lazydev", "path", "snippets", "laravel" },
 
       providers = {
         lazydev = {

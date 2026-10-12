@@ -13,6 +13,8 @@ return {
       php = { "pint", "duster" },
       blade = { "blade_formatter" },
 
+      python = { "ruff" },
+      xml = { "xmlformatter" },
       javascript = { "prettier" },
       typescript = { "prettier" },
       javascriptreact = { "prettier" },

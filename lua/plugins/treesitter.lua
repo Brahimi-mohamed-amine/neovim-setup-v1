@@ -6,7 +6,7 @@ return {
     config = function()
       -- 1. Install parsers programmatically
       require("nvim-treesitter").install({
-        "lua", "javascript", "html", "css", "php", "blade", "markdown"
+        "lua", "javascript", "html", "css", "php", "python", "xml", "blade", "markdown"
       })
       -- 2. Enable Highlighting, Folds, and Indentation natively
       vim.api.nvim_create_autocmd("FileType", {
